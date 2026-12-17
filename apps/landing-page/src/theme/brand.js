@@ -20,7 +20,7 @@ export const brandIdentity = {
   shortName: "Ship Aggregator",
   tagline: "Customized supply chain solutions.",
   supportEmail: "cs@shipaggregator.com",
-  supportPhone: "+91 94038 91046",
+  supportPhone: "080 69328849",
   supportAddress: "G-10, Bajrang Complex, Telipara, Bilaspur, Chhattisgarh",
   logoSrc: "/favicon.jpg",
 };

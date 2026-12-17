@@ -81,7 +81,7 @@ export default function PublicFooter() {
               </Stack>
               <Stack direction="row" spacing={1.2} alignItems="center">
                 <FiPhone color="#6c5ce7" />
-                <Box component="a" href="tel:+919403891046" sx={{ color: alpha('#fff', 0.62), fontWeight: 600 }}>
+                <Box component="a" href="tel:+918069328849" sx={{ color: alpha('#fff', 0.62), fontWeight: 600 }}>
                   {brandIdentity.supportPhone}
                 </Box>
               </Stack>
