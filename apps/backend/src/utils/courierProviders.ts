@@ -10,7 +10,9 @@ export const INTEGRATED_SERVICE_PROVIDERS = [
 
 export type IntegratedServiceProvider = (typeof INTEGRATED_SERVICE_PROVIDERS)[number]
 
-export const VISIBLE_SERVICE_PROVIDERS = ['deliveryone', 'shipway', 'shadowfax', 'ithink'] as const
+// Shipway is intentionally retained in the integration registry for historic
+// order compatibility, but it is decommissioned for all new/admin-visible flows.
+export const VISIBLE_SERVICE_PROVIDERS = ['deliveryone', 'shadowfax', 'ithink'] as const
 
 export type VisibleServiceProvider = (typeof VISIBLE_SERVICE_PROVIDERS)[number]
 

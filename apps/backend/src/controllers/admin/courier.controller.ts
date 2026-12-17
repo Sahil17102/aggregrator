@@ -16,7 +16,6 @@ import {
 } from '../../models/services/deliveryOneCourierCatalog.service'
 import { DeliveryOneService } from '../../models/services/couriers/deliveryone.service'
 import {
-  DEFAULT_SHIPWAY_API_BASE,
   saveShipwayCredentials,
   verifyAndSyncShipwayCredentials,
 } from '../../models/services/couriers/shipway.service'
@@ -512,7 +511,7 @@ export const getCourierCredentialsController = async (req: Request, res: Respons
       })
       .from(courier_credentials)
       .where(
-        inArray(courier_credentials.provider, ['delhivery', 'deliveryone', 'shipway']),
+        inArray(courier_credentials.provider, ['delhivery', 'deliveryone']),
       )
 
     const defaults = {
@@ -526,25 +525,12 @@ export const getCourierCredentialsController = async (req: Request, res: Respons
         hasPassword: false,
         hasWebhookSecret: false,
       },
-      shipway: {
-        provider: 'shipway',
-        apiBase: DEFAULT_SHIPWAY_API_BASE,
-        email: '',
-        username: '',
-        warehouseId: '',
-        hasLicenseKey: false,
-        licenseKeyMasked: '',
-      },
     }
 
     const activeCredential =
       rows.find((row) => String(row.provider || '').toLowerCase() === 'deliveryone') ||
       rows.find((row) => String(row.provider || '').toLowerCase() === 'delhivery')
     const apiKey = activeCredential?.apiKey || ''
-    const shipwayCredential = rows.find(
-      (row) => String(row.provider || '').toLowerCase() === 'shipway',
-    )
-    const shipwaySecret = shipwayCredential?.password || shipwayCredential?.apiKey || ''
     const data = {
       ...defaults,
       ...(activeCredential
@@ -560,21 +546,6 @@ export const getCourierCredentialsController = async (req: Request, res: Respons
                 : '',
               hasPassword: Boolean((activeCredential.password || '').trim()),
               hasWebhookSecret: Boolean((activeCredential.webhookSecret || '').trim()),
-            },
-          }
-        : {}),
-      ...(shipwayCredential
-        ? {
-            shipway: {
-              provider: 'shipway',
-              apiBase: shipwayCredential.apiBase || DEFAULT_SHIPWAY_API_BASE,
-              email: shipwayCredential.username || '',
-              username: shipwayCredential.username || '',
-              warehouseId: shipwayCredential.clientId || '',
-              hasLicenseKey: Boolean(shipwaySecret.trim()),
-              licenseKeyMasked: shipwaySecret
-                ? `${shipwaySecret.slice(0, 4)}${'*'.repeat(Math.max(shipwaySecret.length - 8, 0))}${shipwaySecret.slice(-4)}`
-                : '',
             },
           }
         : {}),
