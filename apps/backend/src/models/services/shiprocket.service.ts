@@ -1275,9 +1275,10 @@ const getProviderRateAmount = (providerRate?: { total?: unknown; freight?: unkno
   return freight ?? cod
 }
 
-// Providers whose live rate response is the billing source of truth. Shipway
-// couriers can be returned without a local rate card, so omitting Shipway here
-// turns a valid provider quote into a zero-priced, apparently bookable option.
+// Providers whose live quote is required for booking and cost tracking. Seller
+// pricing still comes from the configured rate card. Shipway can be returned
+// without a local rate card, so its live quote remains the fallback commercial
+// rate only when no configured rate exists.
 const QUOTE_BACKED_PROVIDER_KEYS = new Set(['deliveryone', 'ithink', 'shipway'])
 
 const roundMoneyValue = (value: unknown) => {
@@ -1384,9 +1385,10 @@ export const calculateFinalCourierCharge = ({
   const insuranceChargeAmount = roundMoneyValue(insuranceCharge)
   const codChargeAmount =
     String(paymentType || '').toLowerCase() === 'cod' ? roundMoneyValue(codCharge) : 0
-  // Sellers are billed courier cost plus the commission of their assigned plan.
-  // A live provider quote is the source of truth; local rate-card freight is the fallback.
-  const commissionBase = providerQuoteCharge > 0 ? providerQuoteCharge : platformFreightCharge
+  // The configured admin rate card is the seller-facing source of truth. Keep
+  // the live provider quote only as the actual courier cost and as a fallback
+  // for providers (such as Shipway) that have no configured local rate.
+  const commissionBase = platformFreightCharge > 0 ? platformFreightCharge : providerQuoteCharge
   const appliedCommissionPercentage = Math.min(70, Math.max(0, Number(commissionPercentage) || 0))
   const commissionAmount = roundMoneyValue((commissionBase * appliedCommissionPercentage) / 100)
   const sellerFreightCharge = roundMoneyValue(commissionBase + commissionAmount)

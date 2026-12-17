@@ -61,12 +61,12 @@ const codFinal = calculateFinalCourierCharge({
   insuranceCharge: 5,
   paymentType: 'cod',
 })
-assert.equal(codFinal.seller_freight_charge, 95)
 assert.equal(codFinal.provider_quote_charge, 95)
 assert.equal(codFinal.insurance_charge, 5)
-assert.equal(codFinal.final_courier_charge, 150)
+assert.equal(codFinal.seller_freight_charge, 80)
+assert.equal(codFinal.final_courier_charge, 135)
 console.log(
-  `Final COD charge formula: provider quote Rs 95 + COD Rs 50 + insurance Rs 5 => Rs ${codFinal.final_courier_charge}`,
+  `Final COD charge formula: admin rate Rs 80 + COD Rs 50 + insurance Rs 5 => Rs ${codFinal.final_courier_charge}`,
 )
 
 const prepaidFinal = calculateFinalCourierCharge({
@@ -77,12 +77,39 @@ const prepaidFinal = calculateFinalCourierCharge({
   insuranceCharge: 5,
   paymentType: 'prepaid',
 })
-assert.equal(prepaidFinal.seller_freight_charge, 95)
+assert.equal(prepaidFinal.seller_freight_charge, 80)
 assert.equal(prepaidFinal.provider_quote_charge, 95)
 assert.equal(prepaidFinal.insurance_charge, 5)
-assert.equal(prepaidFinal.final_courier_charge, 100)
+assert.equal(prepaidFinal.final_courier_charge, 85)
 console.log(
-  `Final prepaid charge formula: provider quote Rs 95 + insurance Rs 5 => Rs ${prepaidFinal.final_courier_charge}`,
+  `Final prepaid charge formula: admin rate Rs 80 + insurance Rs 5 => Rs ${prepaidFinal.final_courier_charge}`,
 )
+
+const configuredRateSource = calculateFinalCourierCharge({
+  platformFreight: 84.6,
+  providerQuote: 65.86,
+  codCharge: 0,
+  otherCharges: 0,
+  insuranceCharge: 0,
+  paymentType: 'prepaid',
+})
+assert.equal(configuredRateSource.seller_freight_charge, 84.6)
+assert.equal(configuredRateSource.provider_quote_charge, 65.86)
+assert.equal(configuredRateSource.final_courier_charge, 84.6)
+console.log(
+  `Configured rate source: admin rate Rs 84.60 overrides lower provider quote Rs 65.86`,
+)
+
+const providerQuoteFallback = calculateFinalCourierCharge({
+  platformFreight: 0,
+  providerQuote: 65.86,
+  codCharge: 0,
+  otherCharges: 0,
+  insuranceCharge: 0,
+  paymentType: 'prepaid',
+})
+assert.equal(providerQuoteFallback.seller_freight_charge, 65.86)
+assert.equal(providerQuoteFallback.final_courier_charge, 65.86)
+console.log(`Provider quote fallback without an admin rate => Rs ${providerQuoteFallback.final_courier_charge}`)
 
 console.log('PASS: courier charge math checks passed')
