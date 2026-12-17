@@ -2,7 +2,7 @@ export const brand = {
   name: "Ship Aggregator",
   logoSrc: "/brand/favicon.jpg",
   logoAlt: "Ship Aggregator logo",
-  phone: "9906690088",
+  phone: "080 69328849",
   address: "Baramulla, Jammu & Kashmir, 193123",
   email: "cs@shipaggregator.com",
   headline: "Fastest Shipping Across India",

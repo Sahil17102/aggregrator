@@ -5,7 +5,7 @@
 export const BRAND = {
   name: "Ship Aggregator",
   tagline: "Your trust, Our Commitment",
-  phone: "9906690088",
+  phone: "080 69328849",
   address: "Baramulla, Jammu & Kashmir, 193123",
   email: "cs@shipaggregator.com",
   shortDescription: "Premium logistics platform for reliable and fast shipping across India",

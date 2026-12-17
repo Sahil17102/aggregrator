@@ -4,7 +4,7 @@ export const sampleUsers = [
     email: "ops@shipaggregator.com",
     password: "Ship Aggregator@123",
     role: "admin",
-    phone: "9906690088",
+    phone: "080 69328849",
     company: "Ship Aggregator",
   },
   {
@@ -12,7 +12,7 @@ export const sampleUsers = [
     email: "dispatch@shipaggregator.com",
     password: "Ship Aggregator@123",
     role: "manager",
-    phone: "9906690088",
+    phone: "080 69328849",
     company: "Ship Aggregator",
   },
 ];
