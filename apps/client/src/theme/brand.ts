@@ -24,13 +24,13 @@ export const brandFonts = {
 }
 
 export const brandIdentity = {
-  name: 'Ship Aggregator',
-  shortName: 'Ship Aggregator',
-  tagline: 'A leading courier aggregator company that delivers customized supply chain solutions. ISO (9001:2015) certified.',
-  supportEmail: 'cs@shipaggregator.com',
+  name: 'TrueTransit',
+  shortName: 'TrueTransit',
+  tagline: 'Customized supply chain solutions.',
+  supportEmail: 'hello@truetransitmobility.com',
   supportPhone: '080 69328849',
   supportAddress: 'G-10, Bajrang Complex, Telipara, Bilaspur, Chhattisgarh',
-  logoSrc: '/favicon.jpg',
+  logoSrc: '/brand/true-transit-logo.webp',
 }
 
 export const brandGradients = {
