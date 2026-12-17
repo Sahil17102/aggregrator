@@ -129,13 +129,18 @@ const ServiceProviders = () => {
   const toast = useToast();
 
   const rows = providers.length
-    ? providers.map((provider) => ({
+    ? providers
+        .filter(
+          (provider) =>
+            String(provider.serviceProvider || "").toLowerCase() !== "shipway"
+        )
+        .map((provider) => ({
         ...provider,
         name:
           providerLabels[provider.serviceProvider] ||
           provider.name ||
           provider.serviceProvider,
-      }))
+        }))
     : fallbackProviders;
 
   const handleToggle = (provider) => {
